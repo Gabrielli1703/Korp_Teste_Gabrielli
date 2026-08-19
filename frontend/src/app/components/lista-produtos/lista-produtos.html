@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="header">
+    <h1>Produtos</h1>
+    <a routerLink="/produtos/novo" class="btn-primary">+ Novo Produto</a>
+  </div>
+
+  @if (carregando()) {
+    <p>Carregando produtos...</p>
+  }
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  @if (!carregando() && !erro()) {
+    @if (produtos().length === 0) {
+      <p>Nenhum produto cadastrado ainda.</p>
+    } @else {
+        <div class="table-card"> 
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Descrição</th>
+            <th>Saldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (produto of produtos(); track produto.id) {
+            <tr>
+              <td>{{ produto.codigo }}</td>
+              <td>{{ produto.descricao }}</td>
+              <td>{{ produto.saldo }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+        </div>
+    }
+  }
+</div>

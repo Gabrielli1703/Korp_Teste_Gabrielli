@@ -1,0 +1,40 @@
+<div class="container">
+  <h1>Novo Produto</h1>
+
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div class="campo">
+      <label for="codigo">Código</label>
+      <input id="codigo" type="text" formControlName="codigo" />
+      @if (form.controls.codigo.invalid && form.controls.codigo.touched) {
+        <span class="erro-campo">Código é obrigatório.</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="descricao">Descrição</label>
+      <input id="descricao" type="text" formControlName="descricao" />
+      @if (form.controls.descricao.invalid && form.controls.descricao.touched) {
+        <span class="erro-campo">Descrição é obrigatória.</span>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="saldoInicial">Saldo Inicial</label>
+      <input id="saldoInicial" type="number" formControlName="saldoInicial" />
+      @if (form.controls.saldoInicial.invalid && form.controls.saldoInicial.touched) {
+        <span class="erro-campo">Saldo deve ser zero ou maior.</span>
+      }
+    </div>
+
+    @if (erro) {
+      <p class="erro">{{ erro }}</p>
+    }
+
+    <div class="acoes">
+      <a routerLink="/produtos" class="btn-secundario">Cancelar</a>
+      <button type="submit" [disabled]="form.invalid || enviando" class="btn-primary">
+        {{ enviando ? 'Salvando...' : 'Salvar' }}
+      </button>
+    </div>
+  </form>
+</div>

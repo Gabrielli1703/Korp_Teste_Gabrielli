@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>Nova Nota Fiscal</h1>
+
+  <p>Uma nova nota fiscal será criada com numeração sequencial automática e status inicial "Aberta".</p>
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  <div class="acoes">
+    <a routerLink="/notas" class="btn-secundario">Cancelar</a>
+    <button type="button" (click)="criar()" [disabled]="enviando()" class="btn-primary">
+      {{ enviando() ? 'Criando...' : 'Criar Nota' }}
+    </button>
+  </div>
+</div>

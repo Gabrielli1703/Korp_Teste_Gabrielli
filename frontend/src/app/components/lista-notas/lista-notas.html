@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="header">
+    <h1>Notas Fiscais</h1>
+    <a routerLink="/notas/nova" class="btn-primary">+ Nova Nota</a>
+  </div>
+
+  @if (carregando()) {
+    <p>Carregando notas fiscais...</p>
+  }
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  @if (!carregando() && !erro()) {
+    @if (notas().length === 0) {
+      <p>Nenhuma nota fiscal cadastrada ainda.</p>
+    } @else {
+        <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Número</th>
+            <th>Status</th>
+            <th>Itens</th>
+            <th>Data Criação</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (nota of notas(); track nota.id) {
+            <tr>
+              <td>{{ nota.numero }}</td>
+              <td>
+                <span class="status" [class.aberta]="nota.status === 'Aberta'" [class.fechada]="nota.status === 'Fechada'">
+                  {{ nota.status }}
+                </span>
+              </td>
+              <td>{{ nota.itens.length }}</td>
+              <td>{{ nota.dataCriacao  + 'Z'| date: 'dd/MM/yyyy HH:mm':'-0300' }}</td>
+              <td>
+                <a [routerLink]="['/notas', nota.id]" class="btn-secundario">Ver detalhes</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+       </div>
+    }
+  }
+</div>

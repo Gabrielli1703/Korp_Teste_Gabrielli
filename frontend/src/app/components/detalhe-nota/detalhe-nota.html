@@ -1,0 +1,86 @@
+<div class="container">
+  @if (carregando()) {
+    <p>Carregando nota fiscal...</p>
+  }
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  @if (!carregando() && !erro() && nota()) {
+    <div class="header">
+      <h1>Nota Fiscal Nº {{ nota()!.numero }}</h1>
+      <span class="status" [class.aberta]="nota()!.status === 'Aberta'" [class.fechada]="nota()!.status === 'Fechada'">
+        {{ nota()!.status }}
+      </span>
+    </div>
+
+    <a routerLink="/notas" class="btn-secundario">← Voltar para a lista</a>
+
+    <h2>Itens</h2>
+    @if (nota()!.itens.length === 0) {
+      <p>Nenhum item adicionado ainda.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Quantidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of nota()!.itens; track item.produtoId) {
+            <tr>
+              <td>{{ item.descricaoProduto }}</td>
+              <td>{{ item.quantidade }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+
+    @if (nota()!.status === 'Aberta') {
+      <h2>Adicionar Item</h2>
+      <form [formGroup]="formItem" (ngSubmit)="adicionarItem()" class="form-item">
+        <div class="campo">
+          <label for="produtoId">Produto</label>
+          <select id="produtoId" formControlName="produtoId">
+            <option [ngValue]="null">Selecione um produto</option>
+            @for (produto of produtos(); track produto.id) {
+              <option [ngValue]="produto.id">{{ produto.codigo }} - {{ produto.descricao }} (saldo: {{ produto.saldo }})</option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="quantidade">Quantidade</label>
+          <input id="quantidade" type="number" formControlName="quantidade" min="1" />
+        </div>
+
+        @if (erroItem()) {
+          <p class="erro">{{ erroItem() }}</p>
+        }
+
+        <button type="submit" [disabled]="formItem.invalid || adicionandoItem()" class="btn-primary">
+          {{ adicionandoItem() ? 'Adicionando...' : 'Adicionar Item' }}
+        </button>
+      </form>
+
+      <h2>Imprimir Nota</h2>
+      @if (erroImpressao()) {
+        <p class="erro">{{ erroImpressao() }}</p>
+      }
+      <button
+        (click)="imprimir()"
+        [disabled]="nota()!.itens.length === 0 || imprimindo()"
+        class="btn-imprimir"
+      >
+        @if (imprimindo()) {
+          <span class="spinner"></span> Imprimindo...
+        } @else {
+          🖨️ Imprimir Nota
+        }
+      </button>
+    }
+  }
+</div>
